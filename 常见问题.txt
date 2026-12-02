@@ -1,0 +1,86 @@
+﻿常见问题
+========
+
+1. 01 提示需要重启
+保存工作后重启 Windows，再次运行 01。脚本不会自动重启电脑。
+若已有别的 WSL 工作运行，需要更新 WSL 时会先停止安装；请自行保存
+工作并执行 wsl --shutdown，再运行 01。
+
+2. 02 提示已在 Ubuntu 中启用 systemd（退出码 42）
+保存其他 WSL 窗口的工作，在 Windows PowerShell 执行 wsl --shutdown，
+然后重新以管理员身份运行 02_部署服务器.cmd。
+注意：wsl --shutdown 会停掉所有正在运行的 WSL 发行版。
+
+3. WSL 显示 nat、none、0x8007054f、没有默认路由，或提示镜像网络未生效
+- 若提示“Windows 版本 22621.xxxx 没有所需的功能”：说明 Win11 22H2 补丁版本
+  过旧（低于 22621.2359），系统内核尚不支持 WSL2 镜像网络（mirrored）与
+  Hyper-V 防火墙。请先打开“设置 -> Windows 更新”安装最新累积更新（或升级
+  23H2/24H2），重启电脑后再运行。
+- 若刚修改过 .wslconfig，02 会自动尝试一次 wsl --shutdown 重新加载配置；
+  若仍未生效，请保存工作并重启 Windows。
+- 更新至微软正式版 WSL 3.0.5 可修复临时端口区间分配失败（0x8007054f）问题。
+  WSL 3.0.5 提示使用较小的 2048 端口区间时，只要最终模式为 mirrored、
+  路由和 DNS 正常，脚本会自动忽略该警告提示并继续部署。
+
+4. 下载 Docker 失败
+WSL/Ubuntu/Docker 安装需要正常网络。若你确实在运行 HTTP 代理，
+02 中填写该代理的实际地址和端口。镜像已经打包，不用再下载 Docker Hub。
+代理用于本次安装进程，不把代理写成服务器地址，不更改原 Docker 代理配置。
+若 GitHub 下载 WSL 失败，可从微软 WSL release 下载同名 x64 MSI，
+放入 C:\RustDesk-Server\cache，再重跑 01；仍会检查 SHA256 和微软签名。
+
+5. 提示已有其他 Docker 包、项目目录或同名任务
+脚本有意停止，防止覆盖原有服务。请使用原安装目录维护，或先人工核对。
+不要为了让脚本通过而删除正在使用的目录、容器或数据。
+
+6. 缺少 python3
+在 Windows PowerShell 逐条运行，安装后重跑 02：
+wsl -d Ubuntu-24.04 -u root -- apt-get update
+wsl -d Ubuntu-24.04 -u root -- apt-get install -y python3
+
+7. 找不到目标设备 / 目标离线
+主控端和被控端都要配置同一套自建服务器和公钥。
+/r 只强制走中继，不会自动切换到你自己的服务器。
+
+8. 内网正常，外网提示无法连接中继
+两端“中继服务器”都使用可从外网到达的公网 IP/域名:21117。
+不要把服务器电脑的 192.168.x.x:21117 交给外网端。
+检查 TCP 21117 转发、实际公网 IP、公司路由器及上级光猫是否双重 NAT。
+
+9. 开机后还没有服务
+本包按“用户登录后启动”设计。登录同一 Windows 账户，等约一分钟。
+任务计划程序里的 RustDesk-WSL2-KeepAlive 应为 Running。
+Running 是正常的，因为它需要一直保活；返回值 267009 表示任务正在运行。
+可以先运行 04，再运行 03。不要删除运行目录 C:\RustDesk-Server。
+
+10. 远控不用每次输密码
+主控端可能保存过凭据，或被控端通过手动接受授权。
+服务器 Key 用于识别服务器，不等于访问密码。本包不改访问密码或远控权限。
+
+11. 改公网 IP / 域名
+在同一台机器、同一安装目录重跑 02，填写新地址；保留 data 和密钥。
+将新生成的 client-config.txt 在所有参与设备重新导入，再测试。
+
+12. 想停止或恢复
+停止容器（保留数据）：
+wsl -d Ubuntu-24.04 -u root -- docker compose --project-directory /opt/docker/rustdesk-server stop
+恢复容器：
+wsl -d Ubuntu-24.04 -u root -- docker compose --project-directory /opt/docker/rustdesk-server up -d
+04 只启用保活；如果曾主动 stop 容器，仍需执行上面的 up -d。
+不要直接批量结束所有 wsl.exe，这会影响其他 WSL 工作。
+
+13. 备份
+Windows 配置备份在 C:\RustDesk-Server\backups。
+服务器身份和数据库还需要保留 Ubuntu 的 /opt/docker/rustdesk-server/data。
+部署包不包含任何现有服务器的私钥、访问密码、客户端历史或数据。
+
+14. 启动 Ubuntu 时提示虚拟化未启用（如 0x80370102）
+请重启电脑进入主板 BIOS/UEFI，开启 CPU 虚拟化（Intel 叫 VT-x / Intel
+Virtualization Technology，AMD 叫 SVM / AMD-V），保存重启后再运行。
+
+15. 提示不能填写私网或 CGNAT 地址 / 不确定是否有公网 IPv4
+登录路由器管理页查看“WAN 口 IP”，并与百度/IP 查询网站显示的公网 IP 对比：
+两者一致且不属于 10.x、100.64.x~100.127.x、172.16.x~172.31.x、192.168.x
+才是真公网 IPv4。若路由器 WAN 口是 192.168.x，通常是光猫仍在拨号（双重
+NAT），需把光猫改桥接由路由器拨号；若是 100.64.x，说明运营商未给公网 IPv4，
+需联系宽带运营商申请或改用带公网 IP 的云服务器。

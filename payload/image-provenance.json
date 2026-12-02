@@ -1,0 +1,25 @@
+{
+  "repository": "rustdesk/rustdesk-server",
+  "tag": "1.1.16",
+  "platform": "linux/amd64",
+  "manifest_digest": "sha256:5c5d42feed1c85c54ffebaaf478dc2551e3efbab1b9ea97bc8bed5815f8c1d54",
+  "config_digest": "sha256:ae1522abfa7f00e85c2dbadd3a1d68bab5f4f7a39ff742f05d22ea64a7c6529b",
+  "layers": [
+    {
+      "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+      "digest": "sha256:be90be096fd9a45ca86d7010e7153467fe66ae7b395bcae9e046b3dfb927bfd5",
+      "size": 4441119
+    },
+    {
+      "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+      "digest": "sha256:d94d70d66ff6ff2242c915fd9db16295a69dff0c5a33fb88b0b0b892726f44c0",
+      "size": 1446069
+    },
+    {
+      "mediaType": "application/vnd.oci.image.layer.v1.tar+gzip",
+      "digest": "sha256:3f9d9318b386407524fca32f336b1ac6dc840901d3cfc8b510fff32b715058b2",
+      "size": 94
+    }
+  ],
+  "archive_sha256": "e306402f7dd7c922e9c6cba7076e3370736876115f546d991120f6409a3cdfa9"
+}

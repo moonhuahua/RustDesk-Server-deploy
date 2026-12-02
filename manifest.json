@@ -1,0 +1,74 @@
+{
+  "format": 1,
+  "created": "2026-11-20",
+  "files": [
+    {
+      "path": "00_小白教程.txt",
+      "sha256": "e07f87899ab19b355aaab6203a374e918e31fcc778e9a6de5c77e78ccc1dc4a5"
+    },
+    {
+      "path": "01_准备环境.cmd",
+      "sha256": "93c4dd100acfbe3e12889ea0b841e1f99c6417eb6816295e76fff319335a1372"
+    },
+    {
+      "path": "02_部署服务器.cmd",
+      "sha256": "adbf693f092c90e08a4706eb3a6ff430b2b7103962edff01aafca9b84c23d258"
+    },
+    {
+      "path": "03_检查状态.cmd",
+      "sha256": "b9dcb04468ffcf61a9adcbe1cee59bf6abed30c833cde4cdcf209ba9cf26d2a8"
+    },
+    {
+      "path": "04_启用登录自启.cmd",
+      "sha256": "b190856df3c9dfda799abdabb1d1dbe18f2551b5beb5a74629a972e4fbda1886"
+    },
+    {
+      "path": "05_导入客户端.cmd",
+      "sha256": "2566e6bc13a832cc5debbe841060aa42eea347b3c5849fb202a983441f84a2ae"
+    },
+    {
+      "path": "compose.yaml",
+      "sha256": "7ad237408305bb827653a70b7ed891244a0dc2557f3948648808c3a1172f5281"
+    },
+    {
+      "path": "Import-Client.ps1",
+      "sha256": "a8ce0b161a3316b0b3b29be12dc08a4fd691c310e5bb13088ff3bccac7c5f4ac"
+    },
+    {
+      "path": "linux-install.sh",
+      "sha256": "f9742e9f14090649272463a8b85a7ee44a6529a874a32df2f3b16a6d9a6d61b5"
+    },
+    {
+      "path": "payload/image-provenance.json",
+      "sha256": "156f78b3d523e20c86e8c86c2610f56db78a364e0e85b8c62b525535021daba1"
+    },
+    {
+      "path": "payload/rustdesk-server-1.1.16-linux-amd64.tar",
+      "sha256": "e306402f7dd7c922e9c6cba7076e3370736876115f546d991120f6409a3cdfa9"
+    },
+    {
+      "path": "Setup.ps1",
+      "sha256": "79ec940be8476067ba605beea72dca8eba231993473a21c51fe49a2d36467e30"
+    },
+    {
+      "path": "WslKeepAlive.cs",
+      "sha256": "aef3ce816d2478b7efc601defe5ffc108f1c9c4031b589212c1dc33a6d99e11c"
+    },
+    {
+      "path": "WslKeepAlive.exe",
+      "sha256": "db69c39fdce5dda19da31597b0f37f2df461b7418c8e05ba5c3f1da9e1481047"
+    },
+    {
+      "path": "官方来源.txt",
+      "sha256": "3312eb58ce84e7286db19ac11552f2f312d920939a5dcb4b3c9fff101600582d"
+    },
+    {
+      "path": "常见问题.txt",
+      "sha256": "d402f2bf539bf4f7ac82b5085ac0f005b21363f3cd0b8e094ebac8b45bced3ab"
+    },
+    {
+      "path": "验证范围.txt",
+      "sha256": "fc3c9702228d8a3e0d76ed83ddff4097f28201f22ab8830b9c2351f390e330eb"
+    }
+  ]
+}

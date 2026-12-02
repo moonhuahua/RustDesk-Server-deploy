@@ -1,0 +1,37 @@
+﻿本包的技术依据与官方来源（核对日期：2026-11-20）
+
+WSL 安装：
+https://learn.microsoft.com/en-us/windows/wsl/install
+WSL systemd：
+https://learn.microsoft.com/en-us/windows/wsl/systemd
+WSL 镜像网络与 Hyper-V 防火墙：
+https://learn.microsoft.com/en-us/windows/wsl/networking
+WSL 配置与 ignoredPorts / hostAddressLoopback：
+https://learn.microsoft.com/en-us/windows/wsl/wsl-config
+WSL 3.0.5 正式版：
+https://github.com/microsoft/WSL/releases/tag/3.0.5
+WSL 端口区间回退修复（3.0.4 中列出，3.0.5 包含）：
+https://github.com/microsoft/WSL/releases/tag/3.0.4
+Docker Ubuntu 官方 apt 安装流程：
+https://docs.docker.com/engine/install/ubuntu/
+RustDesk Server OSS Docker：
+https://rustdesk.com/docs/en/self-host/rustdesk-server-oss/docker/
+RustDesk 客户端配置和 --config：
+https://rustdesk.com/docs/en/self-host/client-configuration/
+客户端导入编码对应源码：
+https://raw.githubusercontent.com/rustdesk/rustdesk/1.5.3/src/custom_server.rs
+强制中继 /r：
+https://github.com/rustdesk/rustdesk/wiki/FAQ#force-relay
+RustDesk 官方客户端发布：
+https://github.com/rustdesk/rustdesk/releases/latest
+无控制台进程 CreateNoWindow：
+https://learn.microsoft.com/en-us/dotnet/api/system.diagnostics.processstartinfo.createnowindow
+Windows 采集提示：
+https://learn.microsoft.com/en-us/windows/apps/develop/media-authoring-processing/screen-capture
+
+镜像归档来自 Docker 官方仓库 rustdesk/rustdesk-server:1.1.16 的
+linux/amd64 清单，逐层检查过压缩与解压摘要。出处和归档 SHA256
+记录在 payload/image-provenance.json。
+
+本包的 CMD、PS1、Bash 与 C# 启动器是本教程编写的自动化脚本，
+不是 RustDesk 或微软提供的官方一键安装器。源码随包提供。

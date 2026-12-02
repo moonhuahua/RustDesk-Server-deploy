@@ -1,0 +1,34 @@
+name: rustdesk-server
+
+services:
+  hbbs:
+    image: rustdesk/rustdesk-server:1.1.16
+    container_name: rustdesk-hbbs
+    command: ["hbbs", "-r", "${RD_SERVER_HOST:?Set RD_SERVER_HOST in .env}:21117", "-k", "_"]
+    network_mode: host
+    working_dir: /root
+    volumes:
+      - ./data:/root
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  hbbr:
+    image: rustdesk/rustdesk-server:1.1.16
+    container_name: rustdesk-hbbr
+    command: ["hbbr", "-k", "_"]
+    network_mode: host
+    working_dir: /root
+    volumes:
+      - ./data:/root
+    depends_on:
+      - hbbs
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
